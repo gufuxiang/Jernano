@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jernano 数字化智能化转型方案 | OutSystems 低代码中台驱动</title>
+    <style>
+        :root {
+            --bg: #0b1120;
+            --card: #151e32;
+            --card-hover: #1c2744;
+            --border: #2a3655;
+            --primary: #3b82f6;
+            --accent: #06b6d4;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --outsystems: #ef3f24;
+            --outsystems-light: #ff6b4a;
+            --text: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --gradient-primary: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+            --gradient-outsystems: linear-gradient(135deg, #ef3f24 0%, #ff6b4a 100%);
+            --gradient-success: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+            --gradient-warning: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 粒子背景 */
+        .particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            width: 3px; height: 3px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-particle 15s infinite;
+        }
+        @keyframes float-particle {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.3; }
+            50% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 头部 */
+        .hero {
+            padding: 60px 0 40px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 40px;
+        }
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+        .hero .subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+        .hero .badges {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            border: 1px solid var(--border);
+            background: var(--card);
+        }
+        .badge.outsystems {
+            background: rgba(239, 63, 36, 0.15);
+            border-color: rgba(239, 63, 36, 0.4);
+            color: var(--outsystems-light);
+        }
+        .badge.primary {
+            background: rgba(59, 130, 246, 0.15);
+            border-color: rgba(59, 130, 246, 0.4);
+            color: var(--primary);
+        }
+        .badge.success {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: rgba(16, 185, 129, 0.4);
+            color: var(--success);
+        }
+
+        /* 导航 */
+        .nav {
+            position: sticky;
+            top: 0;
+            background: rgba(11, 17, 32, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 16px 0;
+            margin-bottom: 40px;
+        }
+        .nav-inner {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .nav-inner::-webkit-scrollbar { display: none; }
+        .nav-btn {
+            padding: 10px 20px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+        .nav-btn:hover {
+            border-color: var(--primary);
+            color: var(--text);
+            transform: translateY(-2px);
+        }
+        .nav-btn.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+        }
+        .nav-btn.outsystems-nav.active {
+            background: var(--gradient-outsystems);
+            box-shadow: 0 4px 20px rgba(239, 63, 36, 0.4);
+        }
+
+        /* 内容区域 */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+            margin-bottom: 60px;
+        }
+        .section.active { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-title .icon {
+            font-size: 28px;
+        }
+
+        /* 卡片 */
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .card.outsystems-card {
+            border-color: rgba(239, 63, 36, 0.3);
+        }
+        .card.outsystems-card:hover {
+            border-color: var(--outsystems);
+            box-shadow: 0 8px 32px rgba(239, 63, 36, 0.15);
+        }
+        .card.outsystems-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient-outsystems);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .card-status {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .status-danger { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+        .status-warning { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+        .status-success { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .status-planning { background: rgba(59, 130, 246, 0.2); color: var(--primary); }
+        .status-outsystems { background: rgba(239, 63, 36, 0.2); color: var(--outsystems-light); }
+
+        /* 架构层 */
+        .arch-layer {
+            margin-bottom: 16px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(21, 30, 50, 0.8);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .arch-layer:hover {
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+        .arch-layer.outsystems-layer {
+            border-color: rgba(239, 63, 36, 0.3);
+            background: rgba(239, 63, 36, 0.05);
+        }
+        .arch-layer.outsystems-layer:hover {
+            border-color: var(--outsystems);
+            box-shadow: 0 0 20px rgba(239, 63, 36, 0.1);
+        }
+        .layer-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .layer-title .layer-icon {
+            width: 28px; height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+        .components {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .component {
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            cursor: default;
+        }
+        .component:hover {
+            background: rgba(59, 130, 246, 0.2);
+            transform: scale(1.05);
+        }
+        .component.danger {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: rgba(239, 68, 68, 0.3);
+            animation: pulse 2s infinite;
+        }
+        .component.warning {
+            background: rgba(245, 158, 11, 0.1);
+            border-color: rgba(245, 158, 11, 0.3);
+        }
+        .component.success {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: rgba(16, 185, 129, 0.3);
+        }
+        .component.outsystems {
+            background: rgba(239, 63, 36, 0.1);
+            border-color: rgba(239, 63, 36, 0.4);
+            color: var(--outsystems-light);
+            font-weight: 600;
+        }
+        .component.outsystems:hover {
+            background: rgba(239, 63, 36, 0.2);
+            box-shadow: 0 0 12px rgba(239, 63, 36, 0.2);
+        }
+        .connector {
+            width: 2px; height: 16px;
+            background: var(--border);
+            margin: 0 auto;
+            position: relative;
+        }
+        .connector::after {
+            content: '▼';
+            position: absolute;
+            bottom: -6px; left: 50%;
+            transform: translateX(-50%);
+            font-size: 8px;
+            color: var(--primary);
+            animation: float 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-4px); }
+        }
+
+        /* 网格 */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+
+        /* IPO优势 */
+        .ipo-advantage {
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .ipo-advantage:hover {
+            border-color: var(--outsystems);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(239, 63, 36, 0.1);
+        }
+        .ipo-advantage::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--gradient-outsystems);
+            border-radius: 12px 12px 0 0;
+        }
+        .ipo-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+        .ipo-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--outsystems-light);
+        }
+        .ipo-desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        .ipo-highlight {
+            background: rgba(239, 63, 36, 0.1);
+            border-left: 3px solid var(--outsystems);
+            padding: 12px 16px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 12px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* 时间线 */
+        .timeline {
+            position: relative;
+            padding-left: 36px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 10px; top: 0; bottom: 0;
+            width: 2px;
+            background: var(--gradient-primary);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 28px;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            transition: all 0.3s ease;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px; top: 28px;
+            width: 14px; height: 14px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid var(--bg);
+        }
+        .timeline-item:hover {
+            border-color: var(--primary);
+        }
+        .timeline-item.outsystems-phase::before {
+            background: var(--outsystems);
+        }
+        .timeline-item.outsystems-phase {
+            border-color: rgba(239, 63, 36, 0.3);
+        }
+        .timeline-item.outsystems-phase:hover {
+            border-color: var(--outsystems);
+        }
+        .timeline-phase {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .timeline-item.outsystems-phase .timeline-phase {
+            color: var(--outsystems-light);
+        }
+        .timeline-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .tasks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .task {
+            padding: 5px 12px;
+            border-radius: 6px;
+            background: rgba(59, 130, 246, 0.1);
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .task.outsystems-task {
+            background: rgba(239, 63, 36, 0.1);
+            color: var(--outsystems-light);
+            border: 1px solid rgba(239, 63, 36, 0.3);
+        }
+
+        /* 表格 */
+        .table-wrap { overflow-x: auto; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        th, td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        th {
+            background: rgba(59, 130, 246, 0.1);
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-secondary);
+        }
+        tr:hover td {
+            background: rgba(59, 130, 246, 0.05);
+        }
+        .table-highlight {
+            background: rgba(239, 63, 36, 0.05);
+        }
+        .table-highlight:hover td {
+            background: rgba(239, 63, 36, 0.1);
+        }
+
+        /* 警告横幅 */
+        .alert-banner {
+            padding: 20px 24px;
+            border-radius: 12px;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            margin-bottom: 32px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            animation: pulse 3s infinite;
+        }
+        .alert-icon { font-size: 28px; }
+        .alert-content h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .alert-content p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* 高亮框 */
+        .highlight-box {
+            padding: 20px;
+            border-radius: 12px;
+            background: rgba(239, 63, 36, 0.08);
+            border: 1px solid rgba(239, 63, 36, 0.3);
+            margin-bottom: 24px;
+        }
+        .highlight-box h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--outsystems-light);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .highlight-box p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            margin-top: 60px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        /* 扫描线 */
+        .scan-line {
+            position: absolute;
+            left: 0; right: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            opacity: 0.5;
+            animation: scan 4s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        /* 打印样式 */
+        @media print {
+            .nav, .particles { display: none; }
+            .section { display: block !important; page-break-inside: avoid; }
+            body { background: white; color: black; }
+            .card, .arch-layer { border: 1px solid #ccc; break-inside: avoid; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 24px; }
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .globe-section { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+
+    <div class="container">
+        <!-- 头部 -->
+        <div class="hero">
+            <h1>🚀 Jernano 数字化智能化转型方案</h1>
+            <p class="subtitle">以 OutSystems AI低代码中台为核心驱动 · 面向全球化与 IPO 的全面 IT 架构升级</p>
+            <div class="badges">
+                <span class="badge outsystems">🔴 OutSystems AI低代码中台</span>
+                <span class="badge primary">🌐 全球化部署</span>
+                <span class="badge success">📈 IPO 合规就绪</span>
+                <span class="badge">🛡️ 零信任安全</span>
+                <span class="badge">🤖 AI 智能化</span>
+            </div>
+        </div>
+
+        <!-- 导航 -->
+        <div class="nav">
+            <div class="nav-inner">
+                <button class="nav-btn active" onclick="showSection(0)">📊 现状诊断</button>
+                <button class="nav-btn outsystems-nav" onclick="showSection(1)">🔴 OutSystems 中台架构</button>
+                <button class="nav-btn" onclick="showSection(2)">🛡️ 安全体系</button>
+                <button class="nav-btn" onclick="showSection(3)">🌍 全球部署</button>
+                <button class="nav-btn" onclick="showSection(4)">🤖 智能平台</button>
+                <button class="nav-btn outsystems-nav" onclick="showSection(5)">📈 IPO 合规优势</button>
+                <button class="nav-btn" onclick="showSection(6)">🗓️ 实施路线</button>
+            </div>
+        </div>
+
+        <!-- 警告横幅 -->
+        <div class="alert-banner">
+            <div class="alert-icon">⚠️</div>
+            <div class="alert-content">
+                <h3>紧急安全事件：阿里云环境遭受攻击</h3>
+                <p>当前网络部署零散、缺乏安全基线，需立即启动安全加固与架构重构。OutSystems AI低代码平台内置企业级安全框架，可快速重建安全可信的数字化底座。</p>
+            </div>
+        </div>
+
+        <!-- Section 0: 现状诊断 -->
+        <div class="section active" id="section-0">
+            <h2 class="section-title"><span class="icon">📊</span> 现状诊断与风险分析</h2>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">应用层现状</div>
+                    <div class="card-status status-danger">高风险</div>
+                </div>
+                <div class="components">
+                    <div class="component warning">SAP ERP（核心系统）</div>
+                    <div class="component warning">微信小程序矩阵</div>
+                    <div class="component danger">阿里云 ECS ⚠️ 受攻击</div>
+                    <div class="component warning">内部 OA / 财务系统</div>
+                    <div class="component warning">分散小程序应用</div>
+                </div>
+                <p style="margin-top:16px; font-size:14px; color:var(--text-secondary);">
+                    SAP 作为核心 ERP 承载关键业务数据，但缺乏统一集成平台；小程序生态分散，各渠道独立开发维护成本高；<strong style="color:var(--danger);">阿里云主机已确认被攻击，业务连续性面临严重威胁</strong>。
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">网络与安全现状</div>
+                    <div class="card-status status-danger">严重缺失</div>
+                </div>
+                <div class="components">
+                    <div class="component warning">多地域 VPC（未打通）</div>
+                    <div class="component warning">跨境公网访问</div>
+                    <div class="component danger">边界防护 ❌ 缺失</div>
+                    <div class="component danger">WAF / IPS ❌ 未部署</div>
+                    <div class="component warning">身份管理混乱</div>
+                    <div class="component danger">审计日志 ❌ 缺失</div>
+                </div>
+                <p style="margin-top:16px; font-size:14px; color:var(--text-secondary);">
+                    网络架构零散，海外销售团队依赖公网访问国内系统；无统一身份认证，账号权限管理混乱；<strong style="color:var(--danger);">无安全审计日志留存，无法满足 IPO 合规要求</strong>。
+                </p>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div style="font-size:36px; font-weight:800; background:var(--gradient-warning); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:8px;">5</div>
+                    <div style="font-size:14px; color:var(--text-secondary); margin-bottom:8px;">高危风险项</div>
+                    <div style="font-size:13px; color:var(--text);">云主机被攻击、边界防护缺失、数据未分类、审计缺失、权限混乱</div>
+                </div>
+                <div class="card">
+                    <div style="font-size:36px; font-weight:800; background:var(--gradient-primary); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:8px;">3</div>
+                    <div style="font-size:14px; color:var(--text-secondary); margin-bottom:8px;">核心系统</div>
+                    <div style="font-size:13px; color:var(--text);">SAP ERP 为核心，小程序为前端，缺乏中台与数据平台支撑</div>
+                </div>
+                <div class="card">
+                    <div style="font-size:36px; font-weight:800; background:var(--gradient-success); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:8px;">0</div>
+                    <div style="font-size:14px; color:var(--text-secondary); margin-bottom:8px;">安全基线</div>
+                    <div style="font-size:13px; color:var(--text);">未建立 ISO27001 / 等保合规体系，安全运营中心 SOC 缺失</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 1: OutSystems 中台架构 -->
+        <div class="section" id="section-1">
+            <h2 class="section-title"><span class="icon">🔴</span> OutSystems AI低代码中台架构</h2>
+
+            <div class="highlight-box">
+                <h3>🔴 为什么选择 OutSystems 作为核心中台？</h3>
+                <p>
+                    OutSystems 是全球领先的企业级低代码平台，被 Gartner/Forrester 评为领导者象限。对于 Jernano 而言，OutSystems 不仅是技术中台，更是 <strong style="color:var(--outsystems-light);">IPO 合规审计的加速器</strong> —— 其可视化开发、完整审计追踪、企业级安全框架，能显著降低上市过程中的技术审计风险。
+                </p>
+            </div>
+
+            <div class="card outsystems-card">
+                <div style="position:relative;">
+                    <div class="scan-line"></div>
+
+                    <div class="arch-layer outsystems-layer">
+                        <div class="layer-title">
+                            <div class="layer-icon" style="background:rgba(239,63,36,0.2); color:var(--outsystems-light);">🔴</div>
+                            <span style="color:var(--outsystems-light);">OutSystems AI低代码应用层</span>
+                        </div>
+                        <div class="components">
+                            <div class="component outsystems">SAP Fiori 集成门户</div>
+                            <div class="component outsystems">小程序统一中台</div>
+                            <div class="component outsystems">IPO 合规报表</div>
+                            <div class="component outsystems">投资者关系 IR</div>
+                            <div class="component outsystems">ESG 披露平台</div>
+                            <div class="component outsystems">智能客服</div>
+                            <div class="component outsystems">RPA 流程自动化</div>
+                        </div>
+                        <div style="margin-top:12px; padding:10px; border-radius:6px; background:rgba(239,63,36,0.05); font-size:12px; color:var(--text-secondary);">
+                            <strong style="color:var(--outsystems-light);">IPO 优势：</strong>OutSystems 自动生成完整的应用变更审计日志，包括谁在何时修改了什么、审批流程、测试记录 —— 直接满足 SOX 404 内控审计要求
+                        </div>
+                    </div>
+                    <div class="connector"></div>
+
+                    <div class="arch-layer outsystems-layer">
+                        <div class="layer-title">
+                            <div class="layer-icon" style="background:rgba(239,63,36,0.2); color:var(--outsystems-light);">🔴</div>
+                            <span style="color:var(--outsystems-light);">OutSystems 业务中台层</span>
+                        </div>
+                        <div class="components">
+                            <div class="component outsystems">统一身份认证 IDaaS</div>
+                            <div class="component outsystems">API 网关管理</div>
+                            <div class="component outsystems">订单中心</div>
+                            <div class="component outsystems">库存中心</div>
+                            <div class="component outsystems">商品中心</div>
+                            <div class="component outsystems">价格中心</div>
+                            <div class="component outsystems">客户主数据 MDM</div>
+                        </div>
+                        <div style="margin-top:12px; padding:10px; border-radius:6px; background:rgba(239,63,36,0.05); font-size:12px; color:var(--text-secondary);">
+                            <strong style="color:var(--outsystems-light);">IPO 优势：</strong>所有业务逻辑通过可视化流程编排实现， auditors 可直接审查流程图而非阅读代码，大幅降低审计沟通成本
+                        </div>
+                    </div>
+                    <div class="connector"></div>
+
+                    <div class="arch-layer">
+                        <div class="layer-title">
+                            <div class="layer-icon" style="background:rgba(59,130,246,0.2); color:var(--primary);">🔷</div>
+                            <span style="color:var(--primary);">数据智能层</span>
+                        </div>
+                        <div class="components">
+                            <div class="component">数据湖</div>
+                            <div class="component">实时数仓</div>
+                            <div class="component">BI 驾驶舱</div>
+                            <div class="component">AI 预测分析</div>
+                            <div class="component">数据治理</div>
+                        </div>
+                    </div>
+                    <div class="connector"></div>
+
+                    <div class="arch-layer">
+                        <div class="layer-title">
+                            <div class="layer-icon" style="background:rgba(16,185,129,0.2); color:var(--success);">🟢</div>
+                            <span style="color:var(--success);">云原生基础设施</span>
+                        </div>
+                        <div class="components">
+                            <div class="component success">OutSystems Cloud / 私有部署</div>
+                            <div class="component success">K8s 容器平台</div>
+                            <div class="component success">混合云架构</div>
+                            <div class="component success">DevOps 流水线</div>
+                            <div class="component success">可观测平台</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="card outsystems-card">
+                    <div class="card-title" style="color:var(--outsystems-light); margin-bottom:12px;">🔴 OutSystems 核心能力</div>
+                    <ul style="font-size:14px; color:var(--text-secondary); line-height:2; padding-left:20px;">
+                        <li><strong style="color:var(--text);">可视化开发</strong>：拖拽式构建应用，减少手写代码 70%</li>
+                        <li><strong style="color:var(--text);">企业级安全</strong>：内置 OWASP Top 10 防护、RBAC 权限</li>
+                        <li><strong style="color:var(--text);">一键部署</strong>：CI/CD 内置，支持蓝绿发布与回滚</li>
+                        <li><strong style="color:var(--text);">多端适配</strong>：Web / 移动端 / 小程序一次开发多端运行</li>
+                        <li><strong style="color:var(--text);">SAP 集成</strong>：原生 SAP Connector，快速对接 ERP</li>
+                    </ul>
+                </div>
+                <div class="card outsystems-card">
+                    <div class="card-title" style="color:var(--outsystems-light); margin-bottom:12px;">📈 对 Jernano 的价值</div>
+                    <ul style="font-size:14px; color:var(--text-secondary); line-height:2; padding-left:20px;">
+                        <li><strong style="color:var(--text);">快速重建</strong>：中毒后 2-4 周重建核心业务流程</li>
+                        <li><strong style="color:var(--text);">统一中台</strong>：整合 SAP + 小程序 + 内部系统</li>
+                        <li><strong style="color:var(--text);">全球化</strong>：多语言/多时区/多币种原生支持</li>
+                        <li><strong style="color:var(--text);">IPO 就绪</strong>：审计追踪、版本控制、合规报表</li>
+                        <li><strong style="color:var(--text);">成本优化</strong>：开发效率提升 5-10 倍，人力成本降低</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: 安全体系 -->
+        <div class="section" id="section-2">
+            <h2 class="section-title"><span class="icon">🛡️</span> 零信任安全体系</h2>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div style="font-size:28px; margin-bottom:12px;">🛡️</div>
+                    <div class="card-title" style="margin-bottom:8px;">零信任架构</div>
+                    <p style="font-size:13px; color:var(--text-secondary); line-height:1.6;">
+                        永不信任，始终验证。基于身份的动态访问控制，替代传统边界安全模型。OutSystems 内置 RBAC 与 SSO，天然支持零信任落地。
+                    </p>
+                </div>
+                <div class="card">
+                    <div style="font-size:28px; margin-bottom:12px;">🔐</div>
+                    <div class="card-title" style="margin-bottom:8px;">云原生安全</div>
+                    <p style="font-size:13px; color:var(--text-secondary); line-height:1.6;">
+                        CWPP 工作负载保护、CSPM 配置审计、容器镜像扫描、运行时防护。OutSystems 平台通过 ISO27001/SOC2 认证，安全基线已就绪。
+                    </p>
+                </div>
+                <div class="card">
+                    <div style="font-size:28px; margin-bottom:12px;">📡</div>
+                    <div class="card-title" style="margin-bottom:8px;">SOC 安全运营</div>
+                    <p style="font-size:13px; color:var(--text-secondary); line-height:1.6;">
+                        7×24 安全运营中心，SIEM 日志分析，SOAR 自动响应，威胁情报驱动。OutSystems 操作日志自动对接 SIEM，无需额外开发。
+                    </p>
+                </div>
+                <div class="card">
+                    <div style="font-size:28px; margin-bottom:12px;">🔍</div>
+                    <div class="card-title" style="margin-bottom:8px;">数据安全</div>
+                    <p style="font-size:13px; color:var(--text-secondary); line-height:1.6;">
+                        数据分类分级、DLP 防泄漏、数据库审计、静态/传输加密、隐私计算。OutSystems 内置数据加密与字段级权限控制。
+                    </p>
+                </div>
+                <div class="card">
+                    <div style="font-size:28px; margin-bottom:12px;">⚖️</div>
+                    <div class="card-title" style="margin-bottom:8px;">合规治理</div>
+                    <p style="font-size:13px; color:var(--text-secondary); line-height:1.6;">
+                        等保 2.0 三级、ISO27001、GDPR 海外合规、SOX 审计内控、数据出境评估。OutSystems 已通过多项国际安全认证。
+                    </p>
+                </div>
+                <div class="card">
+                    <div style="font-size:28px; margin-bottom:12px;">🌐</div>
+                    <div class="card-title" style="margin-bottom:8px;">网络边界</div>
+                    <p style="font-size:13px; color:var(--text-secondary); line-height:1.6;">
+                        WAF 应用防火墙、DDoS 高防、IPS 入侵防御、SD-WAN 安全组网、VPN 替代。配合 OutSystems 的 TLS 1.3 全链路加密。
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title" style="margin-bottom:20px;">安全修复路线图</div>
+                <div class="arch-layer">
+                    <div class="layer-title">
+                        <div class="layer-icon" style="background:rgba(239,68,68,0.2); color:var(--danger);">🔴</div>
+                        <span style="color:var(--danger);">紧急修复（0-1 个月）</span>
+                    </div>
+                    <div class="components">
+                        <div class="component danger">隔离中毒主机</div>
+                        <div class="component danger">全量病毒扫描</div>
+                        <div class="component danger">补丁基线加固</div>
+                        <div class="component danger">账号密码重置</div>
+                        <div class="component danger">访问策略收紧</div>
+                    </div>
+                </div>
+                <div class="connector"></div>
+                <div class="arch-layer">
+                    <div class="layer-title">
+                        <div class="layer-icon" style="background:rgba(245,158,11,0.2); color:var(--warning);">🟡</div>
+                        <span style="color:var(--warning);">短期加固（1-3 个月）</span>
+                    </div>
+                    <div class="components">
+                        <div class="component warning">部署 EDR 终端</div>
+                        <div class="component warning">启用 WAF/IPS</div>
+                        <div class="component warning">日志集中采集</div>
+                        <div class="component warning">漏洞扫描修复</div>
+                        <div class="component warning">备份策略升级</div>
+                    </div>
+                </div>
+                <div class="connector"></div>
+                <div class="arch-layer">
+                    <div class="layer-title">
+                        <div class="layer-icon" style="background:rgba(16,185,129,0.2); color:var(--success);">🟢</div>
+                        <span style="color:var(--success);">长期建设（3-12 个月）</span>
+                    </div>
+                    <div class="components">
+                        <div class="component success">零信任架构</div>
+                        <div class="component success">SOC 运营中心</div>
+                        <div class="component success">数据安全治理</div>
+                        <div class="component success">红蓝对抗演练</div>
+                        <div class="component success">ISO27001 认证</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: 全球部署 -->
+        <div class="section" id="section-3">
+            <h2 class="section-title"><span class="icon">🌍</span> 全球化部署架构</h2>
+
+            <div class="grid-2">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🇨🇳 中国总部 - 苏州</div>
+                        <div class="card-status status-success">核心运行</div>
+                    </div>
+                    <div class="components" style="margin-bottom:12px;">
+                        <div class="component success">SAP S/4HANA</div>
+                        <div class="component success">OutSystems 中台</div>
+                        <div class="component success">数据中台</div>
+                        <div class="component success">SOC 安全运营</div>
+                    </div>
+                    <p style="font-size:13px; color:var(--text-secondary);">
+                        AWS + 私有云混合部署，承载 ERP、OutSystems AI低代码中台、核心安全能力。OutSystems 支持多数据中心部署，满足高可用要求。
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🌏 亚太节点 - 新加坡/香港</div>
+                        <div class="card-status status-planning">规划中</div>
+                    </div>
+                    <div class="components" style="margin-bottom:12px;">
+                        <div class="component warning">OutSystems 边缘节点</div>
+                        <div class="component warning">CDN 加速</div>
+                        <div class="component warning">本地合规存储</div>
+                    </div>
+                    <p style="font-size:13px; color:var(--text-secondary);">
+                        服务东南亚销售团队，OutSystems 多语言/多时区原生支持，数据合规存储，低延迟访问。
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🇪🇺 欧洲节点 - 法兰克福/阿姆斯特丹</div>
+                        <div class="card-status status-planning">规划中</div>
+                    </div>
+                    <div class="components" style="margin-bottom:12px;">
+                        <div class="component warning">GDPR 合规</div>
+                        <div class="component warning">OutSystems 欧洲云</div>
+                        <div class="component warning">数据本地化</div>
+                    </div>
+                    <p style="font-size:13px; color:var(--text-secondary);">
+                        满足 GDPR 要求，欧洲客户数据不出境。OutSystems 已通过 GDPR 合规认证，支持数据驻留配置。
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">🇺🇸 美洲节点 - 美西/美东</div>
+                        <div class="card-status status-planning">规划中</div>
+                    </div>
+                    <div class="components" style="margin-bottom:12px;">
+                        <div class="component warning">北美销售支持</div>
+                        <div class="component warning">SOX 合规</div>
+                        <div class="component warning">灾备延伸</div>
+                    </div>
+                    <p style="font-size:13px; color:var(--text-secondary);">
+                        AWS/Azure 部署，支持北美销售扩张。OutSystems 支持 AWS/Azure 原生部署，满足 SEC 审计要求。
+                    </p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title" style="margin-bottom:16px;">全球网络拓扑</div>
+                <div style="background:var(--bg); border-radius:12px; padding:24px; border:1px solid var(--border);">
+                    <svg viewBox="0 0 800 300" style="width:100%; height:auto;">
+                        <defs>
+                            <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:0.8"/>
+                                <stop offset="100%" style="stop-color:#06b6d4;stop-opacity:0.2"/>
+                            </linearGradient>
+                            <linearGradient id="osGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#ef3f24"/>
+                                <stop offset="100%" style="stop-color:#ff6b4a"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- 中国总部 -->
+                        <circle cx="400" cy="80" r="35" fill="url(#osGrad)" opacity="0.9"/>
+                        <text x="400" y="85" text-anchor="middle" fill="white" font-size="12" font-weight="700">中国总部</text>
+                        <text x="400" y="130" text-anchor="middle" fill="#94a3b8" font-size="11">OutSystems + SAP</text>
+
+                        <!-- 连接线 -->
+                        <line x1="400" y1="115" x2="150" y2="200" stroke="url(#lineGrad)" stroke-width="2" stroke-dasharray="6,4">
+                            <animate attributeName="stroke-dashoffset" from="100" to="0" dur="2s" repeatCount="indefinite"/>
+                        </line>
+                        <line x1="400" y1="115" x2="400" y2="220" stroke="url(#lineGrad)" stroke-width="2" stroke-dasharray="6,4">
+                            <animate attributeName="stroke-dashoffset" from="100" to="0" dur="2s" repeatCount="indefinite"/>
+                        </line>
+                        <line x1="400" y1="115" x2="650" y2="200" stroke="url(#lineGrad)" stroke-width="2" stroke-dasharray="6,4">
+                            <animate attributeName="stroke-dashoffset" from="100" to="0" dur="2s" repeatCount="indefinite"/>
+                        </line>
+                        <line x1="400" y1="115" x2="250" y2="220" stroke="url(#lineGrad)" stroke-width="2" stroke-dasharray="6,4" opacity="0.5">
+                            <animate attributeName="stroke-dashoffset" from="100" to="0" dur="3s" repeatCount="indefinite"/>
+                        </line>
+
+                        <!-- 亚太 -->
+                        <circle cx="150" cy="200" r="25" fill="#06b6d4" opacity="0.8">
+                            <animate attributeName="r" values="23;28;23" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                        <text x="150" y="205" text-anchor="middle" fill="white" font-size="10" font-weight="600">亚太</text>
+                        <text x="150" y="240" text-anchor="middle" fill="#94a3b8" font-size="10">新加坡/香港</text>
+
+                        <!-- 欧洲 -->
+                        <circle cx="400" cy="220" r="25" fill="#10b981" opacity="0.8">
+                            <animate attributeName="r" values="23;28;23" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                        <text x="400" y="225" text-anchor="middle" fill="white" font-size="10" font-weight="600">欧洲</text>
+                        <text x="400" y="260" text-anchor="middle" fill="#94a3b8" font-size="10">法兰克福</text>
+
+                        <!-- 美洲 -->
+                        <circle cx="650" cy="200" r="25" fill="#f59e0b" opacity="0.8">
+                            <animate attributeName="r" values="23;28;23" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                        <text x="650" y="205" text-anchor="middle" fill="white" font-size="10" font-weight="600">美洲</text>
+                        <text x="650" y="240" text-anchor="middle" fill="#94a3b8" font-size="10">美西/美东</text>
+
+                        <!-- SD-WAN 标注 -->
+                        <rect x="320" y="150" width="160" height="24" rx="12" fill="rgba(59,130,246,0.2)" stroke="rgba(59,130,246,0.4)"/>
+                        <text x="400" y="167" text-anchor="middle" fill="#3b82f6" font-size="11" font-weight="600">SD-WAN 全球组网</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 4: 智能平台 -->
+        <div class="section" id="section-4">
+            <h2 class="section-title"><span class="icon">🤖</span> AI 智能与数据平台</h2>
+
+            <div class="card">
+                <div class="arch-layer">
+                    <div class="layer-title">
+                        <div class="layer-icon" style="background:rgba(139,92,246,0.2); color:#8b5cf6;">🧠</div>
+                        <span style="color:#8b5cf6;">AI 智能应用层</span>
+                    </div>
+                    <div class="components">
+                        <div class="component" style="background:rgba(139,92,246,0.1); border-color:rgba(139,92,246,0.3);">智能客服（多语言）</div>
+                        <div class="component" style="background:rgba(139,92,246,0.1); border-color:rgba(139,92,246,0.3);">智能推荐引擎</div>
+                        <div class="component" style="background:rgba(139,92,246,0.1); border-color:rgba(139,92,246,0.3);">RPA 流程自动化</div>
+                        <div class="component" style="background:rgba(139,92,246,0.1); border-color:rgba(139,92,246,0.3);">销售预测</div>
+                        <div class="component" style="background:rgba(139,92,246,0.1); border-color:rgba(139,92,246,0.3);">库存优化</div>
+                        <div class="component" style="background:rgba(139,92,246,0.1); border-color:rgba(139,92,246,0.3);">智能法务审核</div>
+                    </div>
+                </div>
+                <div class="connector"></div>
+                <div class="arch-layer">
+                    <div class="layer-title">
+                        <div class="layer-icon" style="background:rgba(59,130,246,0.2); color:var(--primary);">🔷</div>
+                        <span style="color:var(--primary);">数据中台层</span>
+                    </div>
+                    <div class="components">
+                        <div class="component">实时计算（Kafka+Flink）</div>
+                        <div class="component">离线计算（Spark）</div>
+                        <div class="component">数据治理</div>
+                        <div class="component">主数据 MDM</div>
+                    </div>
+                </div>
+                <div class="connector"></div>
+                <div class="arch-layer">
+                    <div class="layer-title">
+                        <div class="layer-icon" style="background:rgba(16,185,129,0.2); color:var(--success);">🟢</div>
+                        <span style="color:var(--success);">数据基础层</span>
+                    </div>
+                    <div class="components">
+                        <div class="component success">数据湖 OSS</div>
+                        <div class="component success">数据仓库</div>
+                        <div class="component success">数据服务 API</div>
+                        <div class="component success">数据安全</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-3">
+                <div class="card">
+                    <div style="font-size:36px; font-weight:800; background:var(--gradient-primary); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:8px;">360°</div>
+                    <div style="font-size:14px; color:var(--text-secondary); margin-bottom:8px;">经营驾驶舱</div>
+                    <div style="font-size:13px; color:var(--text);">实时展示全球销售、库存、财务核心指标，直接支撑 IPO 披露与管理决策</div>
+                </div>
+                <div class="card">
+                    <div style="font-size:36px; font-weight:800; background:var(--gradient-success); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:8px;">AI+</div>
+                    <div style="font-size:14px; color:var(--text-secondary); margin-bottom:8px;">智能决策</div>
+                    <div style="font-size:13px; color:var(--text);">基于历史数据的销售预测、库存优化、供应链调度，降低运营成本 15%</div>
+                </div>
+                <div class="card outsystems-card">
+                    <div style="font-size:36px; font-weight:800; background:var(--gradient-outsystems); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:8px;">IPO</div>
+                    <div style="font-size:14px; color:var(--text-secondary); margin-bottom:8px;">合规报表</div>
+                    <div style="font-size:13px; color:var(--text);">OutSystems 自动化生成审计报表、ESG 报告、财务披露，满足上市合规</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: IPO 合规优势 -->
+        <div class="section" id="section-5">
+            <h2 class="section-title"><span class="icon">📈</span> OutSystems 助力 IPO 审核的核心优势</h2>
+
+            <div class="highlight-box">
+                <h3>🔴 为什么 OutSystems 是 IPO 企业的最佳选择？</h3>
+                <p>
+                    IPO 审核过程中，监管机构（SEC、港交所、证监会）会对企业的 IT 系统、内部控制、数据完整性进行严格审查。<strong style="color:var(--outsystems-light);">OutSystems 低代码平台内置的审计追踪、版本控制、可视化流程、企业级安全框架，能从根本上降低 IPO 技术审计风险，加速上市进程。</strong>
+                </p>
+            </div>
+
+            <div class="grid-3">
+                <div class="ipo-advantage">
+                    <div class="ipo-icon">📋</div>
+                    <div class="ipo-title">完整审计追踪</div>
+                    <div class="ipo-desc">
+                        OutSystems 自动记录每一次应用变更：谁在什么时间修改了什么、审批流程、测试记录、发布历史。满足 SOX 404 内控审计要求，auditors 可直接导出审计报告。
+                    </div>
+                    <div class="ipo-highlight">
+                        ✅ 无需额外开发审计日志功能，平台原生支持
+                    </div>
+                </div>
+                <div class="ipo-advantage">
+                    <div class="ipo-icon">🔒</div>
+                    <div class="ipo-title">企业级安全基线</div>
+                    <div class="ipo-desc">
+                        OutSystems 已通过 ISO27001、SOC2 Type II、GDPR 等国际认证。内置 OWASP Top 10 防护、RBAC 权限、数据加密、字段级安全控制，安全基线开箱即用。
+                    </div>
+                    <div class="ipo-highlight">
+                        ✅ 直接引用平台认证，减少独立安全审计成本
+                    </div>
+                </div>
+                <div class="ipo-advantage">
+                    <div class="ipo-icon">🎯</div>
+                    <div class="ipo-title">可视化 = 可审计</div>
+                    <div class="ipo-desc">
+                        传统代码审计需要 auditors 阅读成千上万行代码。OutSystems 使用可视化流程图表达业务逻辑，auditors 可直接审查流程图，沟通成本降低 80%。
+                    </div>
+                    <div class="ipo-highlight">
+                        ✅ 业务逻辑透明可见，审计效率提升 5 倍
+                    </div>
+                </div>
+                <div class="ipo-advantage">
+                    <div class="ipo-icon">⚡</div>
+                    <div class="ipo-title">快速响应合规需求</div>
+                    <div class="ipo-desc">
+                        IPO 过程中合规需求频繁变化（如新增报表、调整审批流）。OutSystems 低代码开发速度是传统开发的 5-10 倍，可快速响应监管要求变化，不延误上市时间表。
+                    </div>
+                    <div class="ipo-highlight">
+                        ✅ 2-4 周交付新合规功能，传统开发需 3-6 个月
+                    </div>
+                </div>
+                <div class="ipo-advantage">
+                    <div class="ipo-icon">🌐</div>
+                    <div class="ipo-title">全球化合规就绪</div>
+                    <div class="ipo-desc">
+                        OutSystems 原生支持多语言、多时区、多币种、数据驻留配置。已通过 GDPR 认证，支持数据本地化存储，满足海外上市（美股/港股）的数据合规要求。
+                    </div>
+                    <div class="ipo-highlight">
+                        ✅ 一套平台满足中国/美国/欧洲三地合规
+                    </div>
+                </div>
+                <div class="ipo-advantage">
+                    <div class="ipo-icon">📊</div>
+                    <div class="ipo-title">自动化合规报表</div>
+                    <div class="ipo-desc">
+                        通过 OutSystems 快速构建 IPO 合规报表平台：财务披露、ESG 报告、内控自评、审计追踪报告。所有报表数据来源可追溯，满足监管机构对数据完整性的要求。
+                    </div>
+                    <div class="ipo-highlight">
+                        ✅ 报表生成时间从数周缩短至数小时
+                    </div>
+                </div>
+            </div>
+
+            <div class="card outsystems-card" style="margin-top:24px;">
+                <div class="card-title" style="color:var(--outsystems-light); margin-bottom:20px;">📋 OutSystems IPO 合规能力对照表</div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>IPO 审计要求</th>
+                                <th>监管关注点</th>
+                                <th>OutSystems 能力</th>
+                                <th>价值</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="table-highlight">
+                                <td><strong>SOX 404 内控</strong></td>
+                                <td>IT 系统变更控制、访问权限</td>
+                                <td>内置版本控制、审批工作流、审计日志</td>
+                                <td>直接满足，无需额外开发</td>
+                            </tr>
+                            <tr class="table-highlight">
+                                <td><strong>数据完整性</strong></td>
+                                <td>数据不可篡改、全程可追溯</td>
+                                <td>数据库审计、操作日志、数字签名</td>
+                                <td>平台原生支持，审计就绪</td>
+                            </tr>
+                            <tr class="table-highlight">
+                                <td><strong>职责分离 SoD</strong></td>
+                                <td>开发/测试/生产环境隔离</td>
+                                <td>多环境管理、RBAC、发布审批</td>
+                                <td>可视化配置，即时生效</td>
+                            </tr>
+                            <tr>
+                                <td><strong>GDPR / 个保法</strong></td>
+                                <td>数据出境、用户权利响应</td>
+                                <td>数据驻留、隐私协议、权利响应 API</td>
+                                <td>已通过 GDPR 认证</td>
+                            </tr>
+                            <tr>
+                                <td><strong>业务连续性</strong></td>
+                                <td>灾备、RPO/RTO、演练记录</td>
+                                <td>高可用部署、蓝绿发布、自动回滚</td>
+                                <td>减少灾备系统建设周期 50%</td>
+                            </tr>
+                            <tr class="table-highlight">
+                                <td><strong>代码审计</strong></td>
+                                <td>源代码审查、漏洞扫描</td>
+                                <td>可视化逻辑 + 自动安全扫描</td>
+                                <td>审计效率提升 5 倍</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 6: 实施路线 -->
+        <div class="section" id="section-6">
+            <h2 class="section-title"><span class="icon">🗓️</span> 实施路线图</h2>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-phase">Phase 1 · 0-3 个月</div>
+                    <div class="timeline-title">🚨 安全止血与架构梳理</div>
+                    <div class="tasks">
+                        <div class="task">隔离修复中毒主机</div>
+                        <div class="task">全量安全扫描</div>
+                        <div class="task">部署 EDR/WAF</div>
+                        <div class="task">账号权限清理</div>
+                        <div class="task">备份策略升级</div>
+                        <div class="task">IT 资产盘点</div>
+                        <div class="task">网络拓扑梳理</div>
+                        <div class="task">等保差距分析</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item outsystems-phase">
+                    <div class="timeline-phase">Phase 2 · 3-6 个月</div>
+                    <div class="timeline-title">🔴 OutSystems 中台搭建与基础架构重建</div>
+                    <div class="tasks">
+                        <div class="task outsystems-task">OutSystems 平台部署</div>
+                        <div class="task outsystems-task">SAP Connector 集成</div>
+                        <div class="task outsystems-task">统一身份认证 IDaaS</div>
+                        <div class="task outsystems-task">API 网关搭建</div>
+                        <div class="task">VPC 网络重构</div>
+                        <div class="task">SD-WAN 部署</div>
+                        <div class="task">K8s 容器平台</div>
+                        <div class="task">DevOps 流水线</div>
+                        <div class="task">监控告警体系</div>
+                    </div>
+                    <div style="margin-top:12px; padding:10px; border-radius:6px; background:rgba(239,63,36,0.05); font-size:13px; color:var(--text-secondary);">
+                        <strong style="color:var(--outsystems-light);">OutSystems 价值：</strong>4-6 周内完成核心中台搭建，传统开发需 4-6 个月；SAP 集成通过原生 Connector 2 周完成
+                    </div>
+                </div>
+
+                <div class="timeline-item outsystems-phase">
+                    <div class="timeline-phase">Phase 3 · 6-12 个月</div>
+                    <div class="timeline-title">📊 数据中台、智能化与 IPO 报表平台</div>
+                    <div class="tasks">
+                        <div class="task">数据湖建设</div>
+                        <div class="task">数据治理体系</div>
+                        <div class="task">BI 驾驶舱</div>
+                        <div class="task outsystems-task">IPO 合规报表平台</div>
+                        <div class="task outsystems-task">ESG 披露系统</div>
+                        <div class="task outsystems-task">投资者关系 IR 门户</div>
+                        <div class="task outsystems-task">小程序统一中台</div>
+                        <div class="task">AI 应用试点</div>
+                        <div class="task">主数据管理</div>
+                    </div>
+                    <div style="margin-top:12px; padding:10px; border-radius:6px; background:rgba(239,63,36,0.05); font-size:13px; color:var(--text-secondary);">
+                        <strong style="color:var(--outsystems-light);">OutSystems 价值：</strong>IPO 报表平台 3-4 周交付，内置审计追踪；ESG 系统支持多语言自动披露
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-phase">Phase 4 · 12-18 个月</div>
+                    <div class="timeline-title">🌍 全球化与 IPO 准备</div>
+                    <div class="tasks">
+                        <div class="task">海外节点部署</div>
+                        <div class="task">GDPR 合规改造</div>
+                        <div class="task">SOC 安全运营</div>
+                        <div class="task">ISO27001 认证</div>
+                        <div class="task">SOX 内控体系</div>
+                        <div class="task">IPO 审计配合</div>
+                        <div class="task">灾备演练</div>
+                        <div class="task">红蓝对抗</div>
+                    </div>
+                </div>
+
+                <div class="timeline-item outsystems-phase">
+                    <div class="timeline-phase">Phase 5 · 18-24 个月</div>
+                    <div class="timeline-title">🚀 持续优化与智能化深化</div>
+                    <div class="tasks">
+                        <div class="task outsystems-task">AI 全面应用</div>
+                        <div class="task outsystems-task">智能供应链</div>
+                        <div class="task">预测性维护</div>
+                        <div class="task outsystems-task">ESG 数字化深化</div>
+                        <div class="task">持续合规审计</div>
+                        <div class="task">架构持续演进</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 页脚 -->
+        <div class="footer">
+            <p>Jernano 数字化智能化转型方案 | 基于 OutSystems AI低代码中台</p>
+            <p style="margin-top:4px; font-size:12px;">生成日期：2026-07-07 | 机密文件 · 仅供内部使用</p>
+        </div>
+    </div>
+
+    <script>
+        // 粒子效果
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.top = Math.random() * 100 + '%';
+            p.style.animationDelay = Math.random() * 15 + 's';
+            p.style.animationDuration = (10 + Math.random() * 20) + 's';
+            particlesContainer.appendChild(p);
+        }
+
+        // 导航切换
+        function showSection(index) {
+            document.querySelectorAll('.nav-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+            document.querySelectorAll('.section').forEach((sec, i) => {
+                sec.classList.toggle('active', i === index);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 平滑滚动到锚点
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
